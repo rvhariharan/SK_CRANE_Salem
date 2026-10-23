@@ -5,9 +5,10 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [openLocation, setOpenLocation] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const isOpen = openLocation === location.pathname;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,8 +19,23 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
+    if (!isOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenLocation(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -83,40 +99,54 @@ export default function Navbar() {
             <Phone size={24} />
           </a>
           <button
-            className="text-white hover:text-primary"
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            className="relative z-50 rounded p-2 text-white hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            onClick={() => setOpenLocation(isOpen ? null : location.pathname)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
-            {isOpen ? <X size={32} /> : <Menu size={32} />}
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       <div className={clsx(
-        "fixed inset-0 bg-secondary z-40 lg:hidden transition-transform duration-300 flex flex-col pt-24 px-6 gap-6 overflow-y-auto",
-        isOpen ? "translate-x-0" : "translate-x-full"
-      )}>
-        {navLinks.map((link) => (
-          <Link
-            key={link.path}
-            to={link.path}
-            className="text-white text-2xl font-bold hover:text-primary transition-colors border-b border-white/10 pb-4"
-          >
-            {link.name}
-          </Link>
-        ))}
+        "fixed inset-x-0 bottom-0 z-40 flex flex-col gap-6 overflow-y-auto bg-secondary px-6 pt-6 pb-8 lg:hidden",
+        scrolled ? "top-[4.5rem]" : "top-20",
+        !isOpen && "pointer-events-none"
+      )}
+        id="mobile-navigation"
+        style={{ transform: isOpen ? 'translateX(0)' : 'translateX(100%)' }}
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <nav className="flex flex-col gap-5" aria-label="Main menu">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              onClick={() => setOpenLocation(null)}
+              className="border-b border-white/10 pb-4 text-xl font-bold text-white transition-colors hover:text-primary"
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="mt-4 flex flex-col gap-4">
-          <div className="bg-white/5 p-4 rounded-lg">
-            <h3 className="text-primary font-bold mb-2">Contact Numbers:</h3>
-            <a href="tel:+919443821114" className="block text-xl text-white font-bold mb-2">94438 21114</a>
+        <div className="mt-2 flex flex-col gap-4">
+          <div className="rounded-lg bg-white/5 p-4">
+            <h3 className="mb-2 font-bold text-primary">Contact Numbers:</h3>
+            <a href="tel:+919443821114" className="mb-2 block text-xl font-bold text-white">94438 21114</a>
             <a href="tel:+919095779042" className="block text-lg text-slate-300">90957 79042</a>
             <a href="tel:+919094096333" className="block text-lg text-slate-300">90940 96333</a>
           </div>
 
           <a
             href="tel:+919443821114"
-            className="bg-primary text-secondary w-full py-4 rounded font-bold text-center text-xl hover:bg-yellow-400 flex items-center justify-center gap-2"
+            className="flex w-full items-center justify-center gap-2 rounded bg-primary py-4 text-center text-xl font-bold text-secondary hover:bg-yellow-400"
           >
             <Phone size={24} />
             Call For Rent

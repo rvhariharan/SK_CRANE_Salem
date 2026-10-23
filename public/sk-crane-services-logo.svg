@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100" role="img" aria-labelledby="title">
+  <title id="title">SK Crane Services, Salem</title>
+  <g fill="none" stroke="#FECA00" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M10 32h73M45 32v51M45 41l28 19M45 51l-20 13M73 60v16"/>
+    <path d="M64 76h18M19 83h53"/>
+  </g>
+  <path d="M73 76v8a7 7 0 0 1-14 0" fill="none" stroke="#FECA00" stroke-linecap="round" stroke-width="4"/>
+  <text x="100" y="56" fill="#DC2626" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="800" letter-spacing="1">SK</text>
+  <text x="167" y="54" fill="#FECA00" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing=".4">CRANE SERVICES</text>
+  <text x="169" y="79" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="4">SALEM | TAMIL NADU</text>
+</svg>
